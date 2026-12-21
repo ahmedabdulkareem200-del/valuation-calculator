@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valuation calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Valuation calculator</h1>
+
+    <div class="layout">
+      <section aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Inputs</h2>
+
+        <div class="fields">
+          <label>Initial investment
+            <input id="investment" type="number" min="0" step="any" value="10000">
+          </label>
+          <label>Discount rate (%)
+            <input id="rate" type="number" step="any" value="10">
+          </label>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Cash flow</th>
+              <th scope="col"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="cash-flows"></tbody>
+        </table>
+        <button id="add-year" type="button">Add year</button>
+        <p class="hint">Enter the investment as a positive amount. Use a minus sign for years with a net outflow.</p>
+      </section>
+
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <p id="error" class="error" role="alert"></p>
+        <dl aria-live="polite">
+          <div><dt>NPV</dt><dd id="npv"></dd></div>
+          <div><dt>IRR</dt><dd id="irr"></dd></div>
+          <div><dt>Simple payback</dt><dd id="payback"></dd></div>
+          <div><dt>Discounted payback</dt><dd id="discounted-payback"></dd></div>
+        </dl>
+        <p class="hint">NPV assumes cash arrives at the end of each year. Payback assumes it arrives evenly through the year, and reports the first time the investment is recovered.</p>
+      </section>
+    </div>
+
+    <section class="chart-panel" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Discounted cash flow by year</h2>
+      <ul class="legend">
+        <li><span class="key key-bar"></span>Discounted cash flow</li>
+        <li><span class="key key-line"></span>Cumulative discounted cash flow</li>
+      </ul>
+      <div id="chart" class="chart"></div>
+      <p class="hint">Year 0 is the initial investment. The line first crosses zero at the discounted payback and ends at the NPV.</p>
+      <details>
+        <summary>Show chart data</summary>
+        <table class="chart-data">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Discounted</th>
+              <th scope="col">Cumulative</th>
+            </tr>
+          </thead>
+          <tbody id="chart-rows"></tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
